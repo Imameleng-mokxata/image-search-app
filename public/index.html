@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Search Abstraction Layer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🔍 Image Search Abstraction Layer</h1>
+    <p class="subtitle">A backend proxy for image search, with pagination and search history.</p>
+  </header>
+
+  <main>
+    <form id="search-form">
+      <input type="text" id="search-input" placeholder="Search for images (e.g. lolcats funny)" required />
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="status"></div>
+
+    <section id="results-section" hidden>
+      <div class="results-header">
+        <h2 id="results-title"></h2>
+        <div class="pagination">
+          <button id="prev-btn">&larr; Prev</button>
+          <span id="page-label"></span>
+          <button id="next-btn">Next &rarr;</button>
+        </div>
+      </div>
+      <div id="results-grid" class="grid"></div>
+    </section>
+
+    <section id="recent-section">
+      <h2>Recent Searches</h2>
+      <ul id="recent-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      API routes: <code>GET /api/search/:query?page=N</code> &middot;
+      <code>GET /api/recent</code>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
